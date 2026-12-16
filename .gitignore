@@ -1,0 +1,19 @@
+# CMake build output (includes copied build/assets/ and compiled .exe)
+build/
+out/
+CMakeUserPresets.json
+
+# Editor and IDE settings
+.vscode/
+.vs/
+*.user
+
+# Compiled object files and executables (if built outside build/)
+*.o
+*.obj
+*.exe
+*.pdb
+
+# OS generated files
+.DS_Store
+Thumbs.db
