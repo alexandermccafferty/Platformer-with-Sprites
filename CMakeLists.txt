@@ -16,6 +16,10 @@ find_package(SDL2_image REQUIRED)
 # Bundle all your source files together into a single target executable
 add_executable(RiskOfSprinkle 
     src/main.cpp
+    src/player.cpp
+    include/player.h
+    include/entity.h
+    include/tile.h
 )
 
 add_custom_command(TARGET RiskOfSprinkle POST_BUILD
@@ -25,5 +29,6 @@ add_custom_command(TARGET RiskOfSprinkle POST_BUILD
 )
 
 # Link SDL2 packages from the ones you have found
-target_include_directories(RiskOfSprinkle PRIVATE ${SDL2_INCLUDE_DIRS})
+#adding "include" to include directories adds the include folder into CMake, allowing include statements to search through it without using file paths
+target_include_directories(RiskOfSprinkle PRIVATE ${SDL2_INCLUDE_DIRS} RiskOfSprinkle PRIVATE include)
 target_link_libraries(RiskOfSprinkle PRIVATE SDL2::SDL2main SDL2::SDL2 SDL2_ttf::SDL2_ttf SDL2_image::SDL2_image)
