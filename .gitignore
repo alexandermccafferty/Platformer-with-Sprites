@@ -1,6 +1,7 @@
 # CMake build output (includes copied build/assets/ and compiled .exe)
 build/
 out/
+privAssets/
 CMakeUserPresets.json
 
 # Editor and IDE settings

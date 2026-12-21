@@ -2,6 +2,7 @@
 #include<SDL2/SDL.h>
 #include<SDL2/SDL_image.h>
 #include<filesystem>
+#include<fstream>
 #include<string>
 #include<algorithm>
 
@@ -12,6 +13,40 @@ std::string getAssetPath(const std::string& relativePath) {
     SDL_free(basePath);
     std::cout << path;
     return path;
+}
+
+void renderTile(){
+    struct BackgroundData{
+        int TexturePageIndex;
+        int SourceX;
+        int SourceY;
+        int SourceWidth;
+        int SourceHeight;
+        int TargetX;
+        int TargetY;
+        int TargetWidth;
+        int TargetHeight;
+    };
+
+    std::fstream bgFile;
+    bgFile.open(getAssetPath("stageTable.csv").c_str());
+    if(bgFile.is_open()){
+        //a string variable for each line
+        std::string line;
+        //go through each line
+        while(std::getline(bgFile, line)){
+            //create a stream with the strings you pull from the csv
+            std::stringstream ss(line);
+            //a data variable to put the seperated values in
+            std::string data;
+            //read each line, splitting at , instead of \n
+            std::getline(ss, data, ',');
+            std::cout << data << " ";
+        }
+        
+    }
+    bgFile.close();
+
 }
 
 int main(int argc, char* argv[]){
@@ -48,6 +83,6 @@ int main(int argc, char* argv[]){
         SDL_RenderCopy(renderer, texture, NULL, &rectangle);
         SDL_RenderPresent(renderer);
     }
-
+    renderTile();
     return 0;
 }

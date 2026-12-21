@@ -6,6 +6,7 @@
 #include<SDL2/SDL_image.h>
 
 class Player : public Entity{
+    Tile* tilesTouching[4];
     float gravity = 3;
     int w = 10;
     int h = 10;

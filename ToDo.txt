@@ -1,0 +1,4 @@
+- csv reading
+- render a tile with the csv
+- find a way to iterate that through chunks of the csv
+- map construction with iteration
