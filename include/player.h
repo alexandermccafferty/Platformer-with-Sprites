@@ -10,7 +10,7 @@ class Player : public Entity{
     float gravity = 3;
     int w = 10;
     int h = 10;
-    SDL_Rect spriteRect{x, y, w, h}; //x, y, w, h is the order in which the sdl rect dimensions are created
+    SDL_Rect spriteRect{static_cast<int>(std::round(x)), static_cast<int>(std::round(y)), w, h}; //x, y, w, h is the order in which the sdl rect dimensions are created
     public:
     void move();
     void jump();

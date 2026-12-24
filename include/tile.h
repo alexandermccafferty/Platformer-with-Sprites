@@ -1,10 +1,33 @@
+#pragma once
+
+#include<string>
+
+//info for tiles and backgrounds for stage building
 struct Tile{
-    int x;
-    int y;
-    int w;
-    int h;
-    /*int atlasSrcX = bg.SourceX + tile.SourceX
-    int atlasSrcY = bg.SourceY + tile.SourceY
-    int atlasSrcW = tile.Width
-    int atlasSrcH = tile.Height*/   
+std::string roomName;
+int roomWidth;
+int roomHeight;
+std::string tilesetName;
+int roomX;
+int roomY;
+int sourceX;
+int sourceY;
+int width;
+int height;
+int depth;
+int scaleX;
+int scaleY;
+};
+
+//this will hold information necessary to constructing tiles
+struct BackgroundData{
+    int texturePageIndex;
+    int sourceX;
+    int sourceY;
+    int sourceWidth;
+    int sourceHeight;
+    int targetX;
+    int targetY;
+    int targetWidth;
+    int targetHeight;
 };
