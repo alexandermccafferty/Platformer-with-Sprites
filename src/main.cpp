@@ -10,11 +10,25 @@
 #include<tile.h>
 
 std::string getAssetPath(const std::string& relativePath) {
+    //get base path that this is running from
     char* basePath = SDL_GetBasePath();
+    //add asses, and from assets, add file name
     std::string path = std::string(basePath) + "assets/" + relativePath;
+    //get rid of backslashes if we're on windows and replace them with forward slashes
+    std::replace(path.begin(), path.end(), '\\', '/');
+    //free the SDL path memory
+    SDL_free(basePath);
+    //return as std::string
+    return path;
+}
+
+//for getting ROR1 spritesheets, native to my pc, which will not be included in GitHub
+//must add privAssets to CMake copy list for this to work.
+std::string getPrivatePath(const std::string& relativePath) {
+    char* basePath = SDL_GetBasePath();
+    std::string path = std::string(basePath) + "privAssets/" + relativePath;
     std::replace(path.begin(), path.end(), '\\', '/');
     SDL_free(basePath);
-    std::cout << path;
     return path;
 }
 
@@ -25,7 +39,6 @@ std::map<std::string, BackgroundData> initBackgrounds(){
     std::map<std::string, BackgroundData> bgMap;
     bgFile.open(getAssetPath("stageTable.csv").c_str());
     if(bgFile.is_open()){
-        std::cout << "file open" << std::endl;
         //a string variable for each line
         std::string line;
         //skip the initial header line
@@ -78,7 +91,6 @@ std::vector<Tile> initTiles(){
     std::vector<Tile> tileList;
     bgFile.open(getAssetPath("tileTable.csv").c_str());
     if(bgFile.is_open()){
-        std::cout << "file open" << std::endl;
         //a string variable for each line
         std::string line;
         //skip the initial header line
@@ -128,6 +140,50 @@ std::vector<Tile> initTiles(){
     return tileList;
 }
 
+//put each spritesheet into a texture, pointers to those textures go into a vector for access
+//uses for loop iteration 1-22 since there are 22 spritesheets, and that isn't going to change
+std::vector<SDL_Texture*> initTextures(SDL_Renderer* renderer){
+    std::vector<SDL_Texture*> textureList;
+    int spriteSheetAmount = 22;
+    for(int i = 1; i <= spriteSheetAmount; i++){
+        SDL_Texture* currentTexture = IMG_LoadTexture(renderer, (getPrivatePath(std::to_string(i)) + ".png").c_str());
+        textureList.push_back(currentTexture);
+    }
+
+    return textureList;
+}
+
+//I asked AI on the math for rendering. Since Risk Of Rain was made with GameMaker, and I don't know how that rendering works, AI broke it down for me.
+//bg sourceX & Y tell you where that tileset starts on the texture.
+//tile sourceX & Y tell you the specific tile's origin location on that tileset
+//targetX & Y variables are offsets related to empty pixels. if the spritesheet had any transparent padding space, this will cut it out
+//all of the background and tile information was derived using UndertaleModTool from my copy of Risk of Rain on Steam.
+void tileRender(std::map<std::string, BackgroundData> bgMap, std::vector<SDL_Texture*> textures, SDL_Renderer* renderer, Tile tile){
+    //get background info corresponding to the current tile's tileset
+    const BackgroundData& bg = bgMap[tile.tilesetName];
+
+    //build the source rectangle on the texture page (what chunk of it we take out) based on background info
+    SDL_Rect srcRect;
+    srcRect.x = bg.sourceX + (tile.sourceX - bg.targetX);
+    srcRect.y = bg.sourceY + (tile.sourceY - bg.targetY);
+    srcRect.w = tile.width;
+    srcRect.h = tile.height;
+
+    //apply position components to the tile object's spriteTile member, of type SDL_Rect
+    tile.spriteTile.x = tile.roomX;
+    tile.spriteTile.y = tile.roomY;
+    tile.spriteTile.w = static_cast<int>(tile.width * std::abs(tile.scaleX));
+    tile.spriteTile.h = static_cast<int>(tile.height * std::abs(tile.scaleY));
+
+    //handle mirrored tiles (if ScaleX or ScaleY is negative)
+    SDL_RendererFlip flip = SDL_FLIP_NONE;
+    if (tile.scaleX < 0) flip = static_cast<SDL_RendererFlip>(flip | SDL_FLIP_HORIZONTAL);
+    if (tile.scaleY < 0) flip = static_cast<SDL_RendererFlip>(flip | SDL_FLIP_VERTICAL);
+
+    //render the tile from the matching texture page
+    SDL_RenderCopyEx(renderer, (*(textures.begin() + bg.texturePageIndex)), &srcRect, &tile.spriteTile, 0.0, nullptr, flip);
+}
+
 int main(int argc, char* argv[]){
     SDL_Window *window;
     SDL_Renderer *renderer;
@@ -138,18 +194,17 @@ int main(int argc, char* argv[]){
 
     //testing for background and tile info
     std::map<std::string, BackgroundData> bgMap = initBackgrounds();
-    std::cout << bgMap["bStorageTiles"].sourceX << std::endl;
-    std::cout << bgMap["bStarsTransp"].targetWidth << std::endl;
     
     std::vector<Tile> tileList = initTiles();
-    Tile tile = *(tileList.begin());
-    std::cout << tile.depth << std::endl;
-    std::cout << (*(tileList.begin())).height << std::endl;
-    std::cout << tileList.begin()->roomX << std::endl;
 
     window = SDL_CreateWindow("Risk of Sprinkle", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, 750, 750, 0);
     renderer = SDL_CreateRenderer(window, -1, 0);
-    texture = IMG_LoadTexture(renderer, getAssetPath("commando.png").c_str());
+    texture = IMG_LoadTexture(renderer, getPrivatePath("1.png").c_str());
+
+    std::vector<SDL_Texture*> textureList = initTextures(renderer);
+    //texture = IMG_LoadTexture(renderer, getAssetPath("commando.png").c_str());
+    tileRender(bgMap, textureList, renderer, *(tileList.begin() + 1));
+    texture = textureList[1];
 
     SDL_Rect rectangle;
     rectangle.h = 750;
@@ -171,7 +226,11 @@ int main(int argc, char* argv[]){
         
         SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
         SDL_RenderClear(renderer);
-        SDL_RenderCopy(renderer, texture, NULL, &rectangle);
+        //SDL_RenderCopy(renderer, texture, NULL, &rectangle);
+        //tile render testing
+        tileRender(bgMap, textureList, renderer, tileList[0]);
+        tileRender(bgMap, textureList, renderer, tileList[1]);
+        tileRender(bgMap, textureList, renderer, tileList[2]);
         SDL_RenderPresent(renderer);
     }
     return 0;

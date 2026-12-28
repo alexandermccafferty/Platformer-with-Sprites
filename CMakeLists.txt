@@ -26,6 +26,8 @@ add_custom_command(TARGET RiskOfSprinkle POST_BUILD
     COMMAND ${CMAKE_COMMAND} -E copy_directory
     ${CMAKE_SOURCE_DIR}/assets
     $<TARGET_FILE_DIR:RiskOfSprinkle>/assets
+    ${CMAKE_SOURCE_DIR}/privAssets
+    $<TARGET_FILE_DIR:RiskOfSprinkle>/privAssets
 )
 
 # Link SDL2 packages from the ones you have found

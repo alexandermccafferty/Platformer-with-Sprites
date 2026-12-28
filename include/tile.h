@@ -1,6 +1,7 @@
 #pragma once
 
 #include<string>
+#include<SDL2/SDL.h>
 
 //info for tiles and backgrounds for stage building
 struct Tile{
@@ -17,6 +18,8 @@ int height;
 int depth;
 int scaleX;
 int scaleY;
+SDL_Rect collisionTile;
+SDL_Rect spriteTile;
 };
 
 //this will hold information necessary to constructing tiles
