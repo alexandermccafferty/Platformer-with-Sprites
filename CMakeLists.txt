@@ -20,17 +20,20 @@ add_executable(RiskOfSprinkle
     include/player.h
     include/entity.h
     include/tile.h
-    stageSetups.cpp
+    src/stageSetups.cpp
     include/stageSetups.h
+    src/entity.cpp
 )
 
 add_custom_command(TARGET RiskOfSprinkle POST_BUILD
     COMMAND ${CMAKE_COMMAND} -E copy_directory
-    ${CMAKE_SOURCE_DIR}/assets
-    $<TARGET_FILE_DIR:RiskOfSprinkle>/assets
-    ${CMAKE_SOURCE_DIR}/privAssets
-    $<TARGET_FILE_DIR:RiskOfSprinkle>/privAssets
+        "${CMAKE_SOURCE_DIR}/assets"
+        "$<TARGET_FILE_DIR:RiskOfSprinkle>/assets"
+    COMMAND ${CMAKE_COMMAND} -E copy_directory
+        "${CMAKE_SOURCE_DIR}/privAssets"
+        "$<TARGET_FILE_DIR:RiskOfSprinkle>/privAssets"
 )
+
 
 # Link SDL2 packages from the ones you have found
 #adding "include" to include directories adds the include folder into CMake, allowing include statements to search through it without using file paths

@@ -9,6 +9,7 @@
 #include<vector>
 #include<tile.h>
 #include<stageSetups.h>
+#include<player.h>
 
 int main(int argc, char* argv[]){
     SDL_Window *window;
@@ -38,7 +39,8 @@ int main(int argc, char* argv[]){
     rectangle.x = 0;
     rectangle.y = 0;
 
-
+    Player commandoExample;
+    commandoExample.spriteList = initSprites();
 
     bool running = true;
     SDL_Event event;
@@ -57,6 +59,7 @@ int main(int argc, char* argv[]){
         for(int i = 0; i < 10000; i++){
             tileRender(bgMap, textureList, renderer, tileList[i]);
         }
+        commandoExample.idleRender(renderer, textureList);
         SDL_RenderPresent(renderer);
     }
     return 0;

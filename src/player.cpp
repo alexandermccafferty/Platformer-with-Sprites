@@ -38,3 +38,20 @@ void Player::update(){
     y += vy;
     //check for floor, reset position and vy
 }
+
+void Player::idleRender(SDL_Renderer* renderer, std::vector<SDL_Texture*> textures){
+    //this is the row containing the commando idle frame, hard-coded, REMOVE LATER
+    spriteData = spriteList[141];
+
+    //build the source rectangle on the texture page (what chunk of it we take out) based on background info
+    SDL_Rect srcRect;
+    srcRect.x = spriteData.sourceX;
+    srcRect.y = spriteData.sourceY;
+    srcRect.w = spriteData.sourceWidth;
+    srcRect.h = spriteData.sourceHeight;
+
+    //player already has a rectangle with a defined location, so skip the location setting for now
+
+    //render the tile from the matching texture page
+    SDL_RenderCopyEx(renderer, (*(textures.begin() + spriteData.texturePageIndex)), &srcRect, &spriteRect, 0.0, nullptr, SDL_FLIP_NONE);
+}

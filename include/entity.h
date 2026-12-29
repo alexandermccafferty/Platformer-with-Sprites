@@ -4,6 +4,6 @@ struct Entity{
     float y = 0;
     float vx = 0;
     float vy = 0;
-    ~Entity();
+    virtual ~Entity();
     virtual void update();             
 };

@@ -175,3 +175,53 @@ void tileRender(std::map<std::string, BackgroundData> bgMap, std::vector<SDL_Tex
     //render the tile from the matching texture page
     SDL_RenderCopyEx(renderer, (*(textures.begin() + bg.texturePageIndex)), &srcRect, &tile.spriteTile, 0.0, nullptr, flip);
 }
+
+std::vector<PlayerSprite> initSprites(){
+    std::fstream bgFile;
+    std::vector<PlayerSprite> spriteList;
+    bgFile.open(getAssetPath("spriteTable.csv").c_str());
+    if(bgFile.is_open()){
+        //a string variable for each line
+        std::string line;
+        //skip the initial header line
+        std::getline(bgFile, line);
+        //go through each line
+        while(std::getline(bgFile, line)){
+            std::stringstream ss(line);
+            std::string placeholder;
+            std::string spriteName;
+            int frameIndex, textureIndex, sourceX, sourceY, sourceWidth, sourceHeight, targetX, targetY, originX, originY;
+
+            std::getline(ss, placeholder, ',');
+            spriteName = placeholder;
+            std::getline(ss, placeholder, ',');
+            frameIndex = std::stoi(placeholder);
+            std::getline(ss, placeholder, ',');
+            textureIndex = std::stoi(placeholder);
+            std::getline(ss, placeholder, ',');
+            sourceX = std::stoi(placeholder);
+            std::getline(ss, placeholder, ',');
+            sourceY = std::stoi(placeholder);
+            std::getline(ss, placeholder, ',');
+            sourceWidth = std::stoi(placeholder);
+            std::getline(ss, placeholder, ',');
+            sourceHeight = std::stoi(placeholder);
+            std::getline(ss, placeholder, ',');
+            targetX = std::stoi(placeholder);
+            std::getline(ss, placeholder, ',');
+            targetY = std::stoi(placeholder);
+            std::getline(ss, placeholder, ',');
+            originX = std::stoi(placeholder);
+            std::getline(ss, placeholder, ',');
+            originY = std::stoi(placeholder);
+
+            PlayerSprite spriteInfo{spriteName, frameIndex, textureIndex, sourceX, sourceY, sourceWidth, sourceHeight, targetX, targetY, originX, originY};
+
+            spriteList.push_back(spriteInfo);
+        }
+    }
+    else{
+        std::cout << "file not open: " << getAssetPath("spriteTable.csv") << std::endl;
+    }
+    return spriteList;
+}
