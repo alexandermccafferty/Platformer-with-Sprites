@@ -1,4 +1,2 @@
-- render a tile with the csv
-- find a way to iterate that through chunks of the csv
+- include and sort by depth when rendering, far objects redner first, near objects last
 - map construction with iteration
-- include example asset for other people to test?

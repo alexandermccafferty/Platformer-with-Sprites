@@ -18,7 +18,6 @@ int height;
 int depth;
 int scaleX;
 int scaleY;
-SDL_Rect collisionTile;
 SDL_Rect spriteTile;
 };
 

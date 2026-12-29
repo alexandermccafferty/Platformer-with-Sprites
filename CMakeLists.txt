@@ -20,6 +20,8 @@ add_executable(RiskOfSprinkle
     include/player.h
     include/entity.h
     include/tile.h
+    stageSetups.cpp
+    include/stageSetups.h
 )
 
 add_custom_command(TARGET RiskOfSprinkle POST_BUILD

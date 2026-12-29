@@ -33,4 +33,8 @@ void Player::update(){
     }
 
     //apply gravity, check for floor
+    //if not colliding
+    vy += gravity;
+    y += vy;
+    //check for floor, reset position and vy
 }
