@@ -17,4 +17,4 @@ std::map<std::string, BackgroundData> initBackgrounds();
 std::vector<Tile> initTiles();
 std::vector<SDL_Texture*> initTextures(SDL_Renderer* renderer);
 void tileRender(std::map<std::string, BackgroundData> bgMap, std::vector<SDL_Texture*> textures, SDL_Renderer* renderer, Tile tile);
-std::vector<PlayerSprite> initSprites();
+std::vector<PlayerSpriteData> initSprites();

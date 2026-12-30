@@ -1,5 +1,6 @@
 //CMake include_directories lets us seek includes outside the current folder
 #include"player.h"
+#include"spriteIDs.h"
 
 void Player::move(){
     const Uint8* state = SDL_GetKeyboardState(NULL);
@@ -20,9 +21,10 @@ void Player::jump(){
     //if on ground, apply upward velocity
 }
 
-void Player::update(){
+void Player::update(SDL_Renderer* renderer, const std::vector<SDL_Texture*>& textureList){
     const Uint8* state = SDL_GetKeyboardState(NULL);
 
+    SDL_RendererFlip flip = SDL_FLIP_NONE;
     //check collisions in update, add into array, pass array to move and jump for them to check?
 
     //call for move
@@ -37,13 +39,14 @@ void Player::update(){
     vy += gravity;
     y += vy;
     //check for floor, reset position and vy
+
+    drawPlayer(renderer, idleAnim, textureList, flip);
 }
 
-void Player::idleRender(SDL_Renderer* renderer, std::vector<SDL_Texture*> textures){
-    //this is the row containing the commando idle frame, hard-coded, REMOVE LATER
-    spriteData = spriteList[141];
-
-    //build the source rectangle on the texture page (what chunk of it we take out) based on background info
+//for single frame animations
+void Player::drawPlayer(SDL_Renderer* renderer, PlayerSpriteData spriteData, const std::vector<SDL_Texture*>& textureList, SDL_RendererFlip flip){
+    
+    //take a chunk of the spritesheet based on spriteData numbers
     SDL_Rect srcRect;
     srcRect.x = spriteData.sourceX;
     srcRect.y = spriteData.sourceY;
@@ -51,7 +54,22 @@ void Player::idleRender(SDL_Renderer* renderer, std::vector<SDL_Texture*> textur
     srcRect.h = spriteData.sourceHeight;
 
     //player already has a rectangle with a defined location, so skip the location setting for now
+    //TEMPORARY: *10 to magnify for visual testing clarity
+    spriteRect.h = spriteData.sourceHeight*10;
+    spriteRect.w = spriteData.sourceWidth*10;
 
-    //render the tile from the matching texture page
-    SDL_RenderCopyEx(renderer, (*(textures.begin() + spriteData.texturePageIndex)), &srcRect, &spriteRect, 0.0, nullptr, SDL_FLIP_NONE);
+    SDL_RenderCopyEx(renderer, textureList[spriteData.texturePageIndex], &srcRect, &spriteRect, 0.0, nullptr, flip);
+}
+
+//overloaded for multiple frame animations (takes vector instead)
+void Player::drawPlayer(SDL_Renderer* renderer, const std::vector<PlayerSpriteData>& spriteData, const std::vector<SDL_Texture*>& textureList, SDL_RendererFlip flip){
+    //TO DO: figure out how to draw over time
+}
+
+void Player::loadAnims(std::vector<PlayerSpriteData> allSpriteList){
+    idleAnim = allSpriteList[SpriteID::sGManIdle];
+    jumpAnim = allSpriteList[SpriteID::sGManJump];
+    for(int i = SpriteID::sGManWalk; i <= SpriteID::sGManWalk_End; i++){
+        walkAnim.push_back(allSpriteList[i]);
+    }
 }

@@ -39,8 +39,10 @@ int main(int argc, char* argv[]){
     rectangle.x = 0;
     rectangle.y = 0;
 
+    std::vector<PlayerSpriteData> spriteList = initSprites();
+
     Player commandoExample;
-    commandoExample.spriteList = initSprites();
+    commandoExample.loadAnims(spriteList);
 
     bool running = true;
     SDL_Event event;
@@ -59,7 +61,7 @@ int main(int argc, char* argv[]){
         for(int i = 0; i < 10000; i++){
             tileRender(bgMap, textureList, renderer, tileList[i]);
         }
-        commandoExample.idleRender(renderer, textureList);
+        commandoExample.update(renderer, textureList);
         SDL_RenderPresent(renderer);
     }
     return 0;

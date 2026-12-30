@@ -176,9 +176,9 @@ void tileRender(std::map<std::string, BackgroundData> bgMap, std::vector<SDL_Tex
     SDL_RenderCopyEx(renderer, (*(textures.begin() + bg.texturePageIndex)), &srcRect, &tile.spriteTile, 0.0, nullptr, flip);
 }
 
-std::vector<PlayerSprite> initSprites(){
+std::vector<PlayerSpriteData> initSprites(){
     std::fstream bgFile;
-    std::vector<PlayerSprite> spriteList;
+    std::vector<PlayerSpriteData> spriteList;
     bgFile.open(getAssetPath("spriteTable.csv").c_str());
     if(bgFile.is_open()){
         //a string variable for each line
@@ -189,11 +189,11 @@ std::vector<PlayerSprite> initSprites(){
         while(std::getline(bgFile, line)){
             std::stringstream ss(line);
             std::string placeholder;
-            std::string spriteName;
             int frameIndex, textureIndex, sourceX, sourceY, sourceWidth, sourceHeight, targetX, targetY, originX, originY;
 
+            //skip first row (sprite name not needed for rendering)
             std::getline(ss, placeholder, ',');
-            spriteName = placeholder;
+
             std::getline(ss, placeholder, ',');
             frameIndex = std::stoi(placeholder);
             std::getline(ss, placeholder, ',');
@@ -215,7 +215,7 @@ std::vector<PlayerSprite> initSprites(){
             std::getline(ss, placeholder, ',');
             originY = std::stoi(placeholder);
 
-            PlayerSprite spriteInfo{spriteName, frameIndex, textureIndex, sourceX, sourceY, sourceWidth, sourceHeight, targetX, targetY, originX, originY};
+            PlayerSpriteData spriteInfo{frameIndex, textureIndex, sourceX, sourceY, sourceWidth, sourceHeight, targetX, targetY, originX, originY};
 
             spriteList.push_back(spriteInfo);
         }

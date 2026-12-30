@@ -23,6 +23,7 @@ add_executable(RiskOfSprinkle
     src/stageSetups.cpp
     include/stageSetups.h
     src/entity.cpp
+    include/spriteIDs.h
 )
 
 add_custom_command(TARGET RiskOfSprinkle POST_BUILD
