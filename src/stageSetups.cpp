@@ -129,6 +129,88 @@ std::vector<Tile> initTiles(){
     else{
         std::cout << "file not open" << std::endl;
     }
+        using namespace RoomTileID;
+        std::sort(tileList.begin() + r1_1_1, tileList.begin() + r1_1_1_End + 1, [](const Tile &a, const Tile &b){ 
+            return a.depth > b.depth; 
+        });
+        std::sort(tileList.begin() + r1_1_2, tileList.begin() + r1_1_2_End + 1, [](const Tile &a, const Tile &b){ 
+            return a.depth > b.depth; 
+        });
+        std::sort(tileList.begin() + r1_1_3, tileList.begin() + r1_1_3_End + 1, [](const Tile &a, const Tile &b){ 
+            return a.depth > b.depth; 
+        });
+        std::sort(tileList.begin() + r1_2_1, tileList.begin() + r1_2_1_End + 1, [](const Tile &a, const Tile &b){ 
+            return a.depth > b.depth; 
+        });
+        std::sort(tileList.begin() + r1_2_2, tileList.begin() + r1_2_2_End + 1, [](const Tile &a, const Tile &b){ 
+            return a.depth > b.depth; 
+        });
+        std::sort(tileList.begin() + r1_2_3, tileList.begin() + r1_2_3_End + 1, [](const Tile &a, const Tile &b){ 
+            return a.depth > b.depth; 
+        });
+        std::sort(tileList.begin() + r2_1_1, tileList.begin() + r2_1_1_End + 1, [](const Tile &a, const Tile &b){ 
+            return a.depth > b.depth; 
+        });
+        std::sort(tileList.begin() + r2_1_2, tileList.begin() + r2_1_2_End + 1, [](const Tile &a, const Tile &b){ 
+            return a.depth > b.depth; 
+        });
+        std::sort(tileList.begin() + r2_2_1, tileList.begin() + r2_2_1_End + 1, [](const Tile &a, const Tile &b){ 
+            return a.depth > b.depth; 
+        });
+        std::sort(tileList.begin() + r2_2_2, tileList.begin() + r2_2_2_End + 1, [](const Tile &a, const Tile &b){ 
+            return a.depth > b.depth; 
+        });
+        std::sort(tileList.begin() + r2Cutscene3, tileList.begin() + r2Cutscene3_End + 1, [](const Tile &a, const Tile &b){ 
+            return a.depth > b.depth; 
+        });
+        std::sort(tileList.begin() + r3_1_1, tileList.begin() + r3_1_1_End + 1, [](const Tile &a, const Tile &b){ 
+            return a.depth > b.depth; 
+        });
+        std::sort(tileList.begin() + r3_1_2, tileList.begin() + r3_1_2_End + 1, [](const Tile &a, const Tile &b){ 
+            return a.depth > b.depth; 
+        });
+        std::sort(tileList.begin() + r3_2_1, tileList.begin() + r3_2_1_End + 1, [](const Tile &a, const Tile &b){ 
+            return a.depth > b.depth; 
+        });
+        std::sort(tileList.begin() + r3_2_2, tileList.begin() + r3_2_2_End + 1, [](const Tile &a, const Tile &b){ 
+            return a.depth > b.depth; 
+        });
+        std::sort(tileList.begin() + r4_1_1, tileList.begin() + r4_1_1_End + 1, [](const Tile &a, const Tile &b){ 
+            return a.depth > b.depth; 
+        });
+        std::sort(tileList.begin() + r4_1_2, tileList.begin() + r4_1_2_End + 1, [](const Tile &a, const Tile &b){ 
+            return a.depth > b.depth; 
+        });
+        std::sort(tileList.begin() + r4_2_1, tileList.begin() + r4_2_1_End + 1, [](const Tile &a, const Tile &b){ 
+            return a.depth > b.depth; 
+        });
+        std::sort(tileList.begin() + r4_2_2, tileList.begin() + r4_2_2_End + 1, [](const Tile &a, const Tile &b){ 
+            return a.depth > b.depth; 
+        });
+        std::sort(tileList.begin() + r5_1_1, tileList.begin() + r5_1_1_End + 1, [](const Tile &a, const Tile &b){ 
+            return a.depth > b.depth; 
+        });
+        std::sort(tileList.begin() + r5_1_2, tileList.begin() + r5_1_2_End + 1, [](const Tile &a, const Tile &b){ 
+            return a.depth > b.depth; 
+        });
+        std::sort(tileList.begin() + r6_1_1, tileList.begin() + r6_1_1_End + 1, [](const Tile &a, const Tile &b){ 
+            return a.depth > b.depth; 
+        });
+        std::sort(tileList.begin() + rCutscene2, tileList.begin() + rCutscene2_End + 1, [](const Tile &a, const Tile &b){ 
+            return a.depth > b.depth; 
+        });
+        std::sort(tileList.begin() + rCutscene4, tileList.begin() + rCutscene4_End + 1, [](const Tile &a, const Tile &b){ 
+            return a.depth > b.depth; 
+        });
+        std::sort(tileList.begin() + rHost, tileList.begin() + rHost_End + 1, [](const Tile &a, const Tile &b){ 
+            return a.depth > b.depth; 
+        });
+        std::sort(tileList.begin() + rPigbeach, tileList.begin() + rPigbeach_End + 1, [](const Tile &a, const Tile &b){ 
+            return a.depth > b.depth; 
+        });
+        std::sort(tileList.begin() + rStorage, tileList.begin() + rStorage_End + 1, [](const Tile &a, const Tile &b){ 
+            return a.depth > b.depth; 
+        });
     return tileList;
 }
 
@@ -150,9 +232,9 @@ std::vector<SDL_Texture*> initTextures(SDL_Renderer* renderer){
 //tile sourceX & Y tell you the specific tile's origin location on that tileset
 //targetX & Y variables are offsets related to empty pixels. if the spritesheet had any transparent padding space, this will cut it out
 //all of the background and tile information was derived using UndertaleModTool from my copy of Risk of Rain on Steam.
-void tileRender(std::map<std::string, BackgroundData> bgMap, std::vector<SDL_Texture*> textures, SDL_Renderer* renderer, Tile tile){
+void tileRender(const std::map<std::string, BackgroundData>& bgMap, const std::vector<SDL_Texture*>& textures, SDL_Renderer* renderer, Tile tile){
     //get background info corresponding to the current tile's tileset
-    const BackgroundData& bg = bgMap[tile.tilesetName];
+    const BackgroundData& bg = bgMap.at(tile.tilesetName);
 
     //build the source rectangle on the texture page (what chunk of it we take out) based on background info
     SDL_Rect srcRect;
@@ -224,4 +306,15 @@ std::vector<PlayerSpriteData> initSprites(){
         std::cout << "file not open: " << getAssetPath("spriteTable.csv") << std::endl;
     }
     return spriteList;
+}
+
+//pass in IDs from the tileIDs header
+void renderStage(std::vector<Tile>& tileList, int startID, int endID, const std::map<std::string, BackgroundData>& bgMap, const std::vector<SDL_Texture*>& textureList, SDL_Renderer* renderer){
+    //sort tiles by depth, largest to smallest
+    //items with bigger depth are farther back, SDL renders the latter texture on top of the overlapping former
+
+    //go from startID to end ID and use tileRender on each
+    for(int i = startID; i <= endID; i++){
+        tileRender(bgMap, textureList, renderer, tileList[i]);
+    }
 }

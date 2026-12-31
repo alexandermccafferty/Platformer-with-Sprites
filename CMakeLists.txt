@@ -24,19 +24,21 @@ add_executable(RiskOfSprinkle
     include/stageSetups.h
     src/entity.cpp
     include/spriteIDs.h
+    include/tileIDs.h
 )
 
-add_custom_command(TARGET RiskOfSprinkle POST_BUILD
+add_custom_target(copy_assets ALL
     COMMAND ${CMAKE_COMMAND} -E copy_directory
         "${CMAKE_SOURCE_DIR}/assets"
         "$<TARGET_FILE_DIR:RiskOfSprinkle>/assets"
     COMMAND ${CMAKE_COMMAND} -E copy_directory
         "${CMAKE_SOURCE_DIR}/privAssets"
         "$<TARGET_FILE_DIR:RiskOfSprinkle>/privAssets"
+    COMMENT "Syncing assets and privAssets to build directory"
 )
 
 
 # Link SDL2 packages from the ones you have found
 #adding "include" to include directories adds the include folder into CMake, allowing include statements to search through it without using file paths
-target_include_directories(RiskOfSprinkle PRIVATE ${SDL2_INCLUDE_DIRS} RiskOfSprinkle PRIVATE include)
+target_include_directories(RiskOfSprinkle PRIVATE ${SDL2_INCLUDE_DIRS} include)
 target_link_libraries(RiskOfSprinkle PRIVATE SDL2::SDL2main SDL2::SDL2 SDL2_ttf::SDL2_ttf SDL2_image::SDL2_image)

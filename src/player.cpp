@@ -1,6 +1,5 @@
 //CMake include_directories lets us seek includes outside the current folder
 #include"player.h"
-#include"spriteIDs.h"
 
 void Player::move(){
     const Uint8* state = SDL_GetKeyboardState(NULL);
@@ -66,6 +65,7 @@ void Player::drawPlayer(SDL_Renderer* renderer, const std::vector<PlayerSpriteDa
     //TO DO: figure out how to draw over time
 }
 
+//go through the sprite list and grab sprite data for each animation
 void Player::loadAnims(std::vector<PlayerSpriteData> allSpriteList){
     idleAnim = allSpriteList[SpriteID::sGManIdle];
     jumpAnim = allSpriteList[SpriteID::sGManJump];

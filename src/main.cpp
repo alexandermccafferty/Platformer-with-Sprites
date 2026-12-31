@@ -57,11 +57,8 @@ int main(int argc, char* argv[]){
         SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
         SDL_RenderClear(renderer);
         //SDL_RenderCopy(renderer, texture, NULL, &rectangle);
-        //tile render testing
-        for(int i = 0; i < 10000; i++){
-            tileRender(bgMap, textureList, renderer, tileList[i]);
-        }
         commandoExample.update(renderer, textureList);
+        renderStage(tileList, RoomTileID::r5_1_1, RoomTileID::r5_1_1_End, bgMap, textureList, renderer);
         SDL_RenderPresent(renderer);
     }
     return 0;

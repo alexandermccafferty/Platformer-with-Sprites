@@ -1,5 +1,2 @@
-- include and sort by depth when rendering, far objects redner first, near objects last
-- map construction with iteration
-- store index of certain frames within Player that can be changed per character (use ints for fast lookup times, drop strings in the sprite info vector)
-- real time game loop
-- how to sync aimation frames to real time game loop
+- real time game loop - (research fixed-timestep accumulator method)
+- how to sync aimation frames to real time game loop?
