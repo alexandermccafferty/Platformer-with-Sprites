@@ -44,21 +44,51 @@ int main(int argc, char* argv[]){
     Player commandoExample;
     commandoExample.loadAnims(spriteList);
 
+    //important main loop incrementers and states
     bool running = true;
     SDL_Event event;
+    const float FIXED_DT = 1.0f / 60.0f; //60Hz deterministic physics step
+    float accumulator = 0.0f;
+    Uint64 lastTime = SDL_GetPerformanceCounter();
+    const double freq = static_cast<double>(SDL_GetPerformanceFrequency());
+
+    //MAIN LOOP
     while(running){
+        Uint64 now = SDL_GetPerformanceCounter();
+        float frameTime = static_cast<float>((now - lastTime) / freq);
+        lastTime = now;
+
         while(SDL_PollEvent(&event)){
             if(event.type == SDL_QUIT){
                 running = false;
                 return false;
             }
         }
+
+        // Clamp frameTime to prevent a "spiral of death" if the window is dragged or paused
+        if (frameTime > 0.25f) {
+            frameTime = 0.25f;
+        }
+
+        accumulator += frameTime;
+
+        //poll inputs every frame so controls feel immediate
+        //might just handle inputs in the player update function, might pass it in from here, not decided yet
+
+        // 3. Step physics in exact 1/60s slices until caught up
+        while (accumulator >= FIXED_DT) {
+            //updatePhysics
+            accumulator -= FIXED_DT;
+        }
+
+        // render every frame, not in the dt loop. physics need to be consisntent, visuals can be as smooth as you wish
+        //renderAll
         
         SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
         SDL_RenderClear(renderer);
         //SDL_RenderCopy(renderer, texture, NULL, &rectangle);
-        commandoExample.update(renderer, textureList);
-        renderStage(tileList, RoomTileID::r5_1_1, RoomTileID::r5_1_1_End, bgMap, textureList, renderer);
+        commandoExample.update(renderer, textureList, FIXED_DT);
+        renderStage(tileList, RoomTileID::r1_1_1, RoomTileID::r1_1_1_End, bgMap, textureList, renderer);
         SDL_RenderPresent(renderer);
     }
     return 0;

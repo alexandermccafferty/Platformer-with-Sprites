@@ -1,2 +1,6 @@
 - real time game loop - (research fixed-timestep accumulator method)
 - how to sync aimation frames to real time game loop?
+
+currently researching for full risk of rain project:
+- delta time physics loop
+- cache friendly architecture: what data needs to be in the core loop, what can sit aside in RAM. split structs so that only the necessary physics + collision stuff goes into the loop

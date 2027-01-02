@@ -16,11 +16,7 @@ void Player::move(){
     }
 }
 
-void Player::jump(){
-    //if on ground, apply upward velocity
-}
-
-void Player::update(SDL_Renderer* renderer, const std::vector<SDL_Texture*>& textureList){
+void Player::update(SDL_Renderer* renderer, const std::vector<SDL_Texture*>& textureList, float dt){
     const Uint8* state = SDL_GetKeyboardState(NULL);
 
     SDL_RendererFlip flip = SDL_FLIP_NONE;
@@ -28,9 +24,9 @@ void Player::update(SDL_Renderer* renderer, const std::vector<SDL_Texture*>& tex
 
     //call for move
 
-    //check if jump inputted
-    if(state[SDL_SCANCODE_SPACE] || state[SDL_SCANCODE_UP]){
-        jump();
+    //check if jump inputted, do jump
+    if(state[SDL_SCANCODE_SPACE]){
+
     }
 
     //apply gravity, check for floor

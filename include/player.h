@@ -47,12 +47,11 @@ class Player : public Entity{
     void drawPlayer(SDL_Renderer* renderer, const std::vector<PlayerSpriteData>& spriteData,const std::vector<SDL_Texture*>& texureList, SDL_RendererFlip flip);
 
     void move();
-    void jump();
     bool aabbCheck(const Player& a, const Tile& b);
 
     public:
     //called every frame for position adjustment, actions taken, drawing, and collisions
-    void update(SDL_Renderer* renderer, const std::vector<SDL_Texture*>& textureList);
+    void update(SDL_Renderer* renderer, const std::vector<SDL_Texture*>& textureList, float dt);
     //get SpriteData for each animation
     void loadAnims(std::vector<PlayerSpriteData> allSpriteList);
 };
